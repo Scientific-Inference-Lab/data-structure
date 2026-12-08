@@ -79,6 +79,9 @@
   <url><loc>https://scientific-inference-lab.github.io/data-structure/26.%20What%20Has%20to%20Come%20First/connected-components.html</loc></url>
   <url><loc>https://scientific-inference-lab.github.io/data-structure/26.%20What%20Has%20to%20Come%20First/cycle-detection.html</loc></url>
   <url><loc>https://scientific-inference-lab.github.io/data-structure/26.%20What%20Has%20to%20Come%20First/topological-ordering.html</loc></url>
+  <url><loc>https://scientific-inference-lab.github.io/data-structure/27.%20Operations%20Come%20First/data-structure-selection.html</loc></url>
+  <url><loc>https://scientific-inference-lab.github.io/data-structure/27.%20Operations%20Come%20First/empirical-complexity.html</loc></url>
+  <url><loc>https://scientific-inference-lab.github.io/data-structure/27.%20Operations%20Come%20First/space-costs.html</loc></url>
   <url><loc>https://scientific-inference-lab.github.io/data-structure/lecture/00.%20Course%20Goals%20and%20Structure.pdf</loc></url>
   <url><loc>https://scientific-inference-lab.github.io/data-structure/lecture/00.%20Intro.pdf</loc></url>
   <url><loc>https://scientific-inference-lab.github.io/data-structure/lecture/01.%20Abstract%20Data%20Types.pdf</loc></url>
@@ -131,6 +134,7 @@
   <url><loc>https://scientific-inference-lab.github.io/data-structure/lecture/24.%20Graph%20Representations.pdf</loc></url>
   <url><loc>https://scientific-inference-lab.github.io/data-structure/lecture/25.%20Graph%20Traversal.pdf</loc></url>
   <url><loc>https://scientific-inference-lab.github.io/data-structure/lecture/26.%20Topological%20Ordering.pdf</loc></url>
+  <url><loc>https://scientific-inference-lab.github.io/data-structure/lecture/27.%20Choosing%20Data%20Structures.pdf</loc></url>
   <url><loc>https://scientific-inference-lab.github.io/data-structure/practice/arrays-and-linked-lists.html</loc></url>
   <url><loc>https://scientific-inference-lab.github.io/data-structure/practice/arrays.html</loc></url>
   <url><loc>https://scientific-inference-lab.github.io/data-structure/practice/asymptotic-growth.html</loc></url>
@@ -138,6 +142,7 @@
   <url><loc>https://scientific-inference-lab.github.io/data-structure/practice/avl-rotations.html</loc></url>
   <url><loc>https://scientific-inference-lab.github.io/data-structure/practice/binary-search-trees.html</loc></url>
   <url><loc>https://scientific-inference-lab.github.io/data-structure/practice/bst-insertion-and-deletion.html</loc></url>
+  <url><loc>https://scientific-inference-lab.github.io/data-structure/practice/choosing-data-structures.html</loc></url>
   <url><loc>https://scientific-inference-lab.github.io/data-structure/practice/data-abstraction-and-adts.html</loc></url>
   <url><loc>https://scientific-inference-lab.github.io/data-structure/practice/doubly-linked-lists.html</loc></url>
   <url><loc>https://scientific-inference-lab.github.io/data-structure/practice/dynamic-arrays.html</loc></url>

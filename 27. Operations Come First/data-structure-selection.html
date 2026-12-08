@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#ffffff"><meta name="color-scheme" content="light">
+<title>Data Structure Selection | Data Structure | Pusan National University</title><meta name="description" content="Identify required operations and their frequency, then compare candidate data structures by complexity, constraints, and measurements at realistic input sizes."><link rel="canonical" href="https://scientific-inference-lab.github.io/data-structure/27.%20Operations%20Come%20First/data-structure-selection.html"><meta property="og:type" content="website"><meta property="og:site_name" content="Data Structure"><meta property="og:title" content="Data Structure Selection | Data Structure | Pusan National University"><meta property="og:description" content="Identify required operations and their frequency, then compare candidate data structures by complexity, constraints, and measurements at realistic input sizes."><meta property="og:url" content="https://scientific-inference-lab.github.io/data-structure/27.%20Operations%20Come%20First/data-structure-selection.html"><meta name="twitter:card" content="summary"><meta property="og:locale" content="ko_KR"><link rel="icon" type="image/png" href="../assets/favicon.png"><link rel="stylesheet" href="../assets/pnu-theme.css"><link rel="stylesheet" href="../assets/topic-visual-shell.css"><script src="../assets/topic-visual-shell.js" defer></script>
+<style>
+  .decision-flow{display:grid;grid-template-columns:repeat(5,minmax(120px,1fr));gap:12px;min-width:760px}.decision-step{position:relative;min-height:154px;padding:16px;border:2px solid var(--line-200);border-radius:var(--radius-sm);background:var(--white)}.decision-step::after{content:"→";position:absolute;right:-19px;top:58px;color:var(--ink-600);font-weight:900}.decision-step:last-child::after{content:""}.decision-step.is-active{border-color:var(--pnu-green);background:var(--pnu-blue-tint)}.decision-number{display:grid;place-items:center;width:28px;height:28px;margin-bottom:12px;border-radius:50%;color:var(--white);background:var(--pnu-blue);font-family:var(--mono);font-weight:800}.decision-step strong{display:block;color:var(--pnu-blue-dark)}.decision-step span{display:block;margin-top:8px;color:var(--ink-700);line-height:1.55}.candidate-board{display:grid;grid-template-columns:repeat(3,minmax(180px,1fr));gap:12px;margin-top:14px;min-width:760px}.candidate{padding:14px;border:2px solid var(--line-200);border-radius:var(--radius-sm);background:var(--white)}.candidate strong{display:block;color:var(--pnu-blue-dark)}.candidate span{display:block;margin-top:6px;color:var(--ink-700)}.candidate.is-choice{border-color:var(--pnu-green);background:var(--pnu-green-tint)}.candidate.is-out{opacity:.6}
+  .rank-index-board{display:grid;grid-template-columns:repeat(2,minmax(280px,1fr));gap:14px;min-width:640px}.rank-index{padding:16px;border:2px solid var(--line-200);border-radius:var(--radius-sm);background:var(--white)}.rank-index h3{margin:0 0 10px;color:var(--pnu-blue-dark);font-size:1rem}.rank-index-row{display:flex;gap:10px;align-items:center;padding:8px 10px;border-top:1px solid var(--line-200);font-family:var(--mono)}.rank-index-row.is-changing{border-left:4px solid var(--pnu-green);background:var(--pnu-green-tint)}.rank-index-row span:first-child{min-width:85px;font-weight:700}
+</style><script data-analytics="ga4">if (location.hostname === "scientific-inference-lab.github.io") {
+  window.dataLayer = window.dataLayer || [];
+  window.gtag = function () { window.dataLayer.push(arguments); };
+  window.gtag('js', new Date());
+  window.gtag('config', "G-H8EZQ381WH", { content_group: "data-structure", page_type: "topic" });
+  const tag = document.createElement('script');
+  tag.async = true;
+  tag.src = 'https://www.googletagmanager.com/gtag/js?id=G-H8EZQ381WH';
+  document.head.appendChild(tag);
+}</script>
+</head>
+<body class="visual-topic"><a class="skip-link" href="#main-content">본문으로 이동</a>
+<header class="site-header"><div class="container header-inner"><a class="brand" href="../index.html" aria-label="자료구조 전체 주제"><img class="brand-signature" src="../assets/logo/pnu_signature.png" alt="부산대학교" width="154" height="39"><span class="brand-text">자료구조</span></a><div class="header-actions"><nav class="course-nav" aria-label="강의 자료"><a class="nav-tag lecture-pdf-link" href="../lecture/27.%20Choosing%20Data%20Structures.pdf" aria-label="Choosing Data Structures 강의 PDF">Choosing Data Structures</a></nav><a class="lab-site-link" href="https://scientific-inference-lab.github.io/">Scientific Inference Lab</a></div></div></header>
+<section class="hero topic-hero"><div class="container"><h1 class="page-title">Data Structure Selection</h1><hr class="accent-rule"><p class="page-subtitle">자료구조의 이름부터 고르지 않는다. 필요한 연산과 빈도를 적고 후보의 복잡도와 제약을 비교한 뒤 실제 입력 크기에서 확인한다.</p></div></section>
+<main id="main-content" class="page-body container"><section class="topic-summary" aria-label="핵심 개념"><div class="summary-grid"><article class="summary-card"><strong>연산 요구 조건</strong><span>어떤 연산이 얼마나 자주 필요한지 적는다.</span></article><article class="summary-card"><strong>후보 좁히기</strong><span>잦은 연산의 비용과 순서·키 같은 제약을 함께 본다.</span></article><article class="summary-card"><strong>마지막 확인</strong><span>복잡도 표로 고른 후보를 실제 입력 규모에서 측정한다.</span></article></div></section>
+<section class="topic-example"><header class="example-header"><h2 class="section-title">같은 다섯 단계를 적용해도 연산 요구 조건에 따라 답은 달라진다</h2><p class="lead">다섯 단계는 같아도 문제 유형에 따라 단계마다 내리는 판단과 남는 후보가 다르다.</p></header>
+<div class="visual-lab"><div class="visual-controls visual-controls--single"><div class="control-field"><label for="problem">문제 유형</label><select id="problem"><option value="membership">회원 번호 포함 여부 확인</option><option value="queue">양끝 작업 대기열</option><option value="ranking">실시간 순위표</option></select></div><div class="action-row"><button id="reset" class="btn btn-outline" type="button">처음 상태</button></div></div>
+<figure class="visual-figure"><div class="visual-frame"><div id="flow" class="decision-flow"></div><div id="candidates" class="candidate-board"></div></div><figcaption class="visual-caption">다섯 단계는 고정되어 있지만 각 단계에서 읽는 연산, 후보, 복잡도, 제약은 문제에 따라 달라진다. 초록 카드는 최종 선택이다.</figcaption></figure>
+<div id="readouts" class="visual-readouts" aria-live="polite"></div><p id="note" class="visual-note"></p></div></section>
+<section class="topic-example"><header class="example-header"><h2 class="section-title">점수 갱신은 두 인덱스를 같은 값으로 마쳐야 한다</h2><p class="lead">실시간 순위표에서 ID 12의 점수를 80에서 98로 바꾸려면 ID 조회용 해시테이블과 점수 순 AVL 인덱스를 모두 갱신해야 한다.</p></header>
+<div class="visual-lab"><div class="visual-controls visual-controls--single"><div class="control-field"><label for="rank-step">갱신 단계 <output id="rank-step-out" class="control-value">0</output></label><input id="rank-step" type="range" min="0" max="4" step="1" value="0"></div><div class="action-row"><button id="rank-reset" class="btn btn-outline" type="button">처음 상태</button></div></div>
+<figure class="visual-figure"><div class="visual-frame"><div class="rank-index-board" role="img" aria-label="점수 갱신 중 해시테이블과 AVL 인덱스의 저장값 비교"><div class="rank-index"><h3>ID → 현재 점수</h3><div id="hash-index"></div></div><div class="rank-index"><h3>(점수, ID) 순서</h3><div id="avl-index"></div></div></div></div><figcaption class="visual-caption">왼쪽은 ID로 찾는 값, 오른쪽은 점수순으로 읽는 쌍이다. 초록 줄은 지금 확인하거나 바꾸는 항목이다.</figcaption></figure>
+<div id="rank-readouts" class="visual-readouts" aria-live="polite"></div><p id="rank-note" class="visual-note"></p></div></section>
+<nav class="topic-pager" aria-label="주제 탐색"><a class="pager-link" rel="prev" href="../26. What Has to Come First/connected-components.html">이전 · Connected Components</a><a class="pager-link is-all" href="../index.html">전체</a><a class="pager-link" rel="next" href="empirical-complexity.html">다음 · Empirical Complexity</a></nav></main>
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <span class="footer-course-code">DS3600082-140</span>
+    <address class="footer-contact" aria-label="강의자 연락처">
+      <span class="footer-contact-label">Contact:</span>
+      <span class="footer-contact-name">YongKyung Oh</span>
+      <span class="footer-contact-email">(<a class="footer-email" href="mailto:yongkyung.oh@pusan.ac.kr">yongkyung.oh@pusan.ac.kr</a>)</span>
+    </address>
+  </div>
+</footer>
+<script>
+(function(){"use strict";var data={membership:{steps:["포함 여부를 매우 자주 확인","list · set","list O(n) · set 기대 O(1)","순서가 필요 없음","실제 회원 수로 확인"],candidates:[["list","순차 탐색 O(n)","out"],["set","기대 O(1) 조회","choice"],["정렬 list","O(log n) 조회·정렬 유지 비용","out"]],choice:"set",frequent:"포함 여부 확인",constraint:"순서 필요 없음",reason:"순서가 필요 없고 조회가 매우 잦으므로 set이 우선 후보다."},queue:{steps:["양끝 삽입·삭제가 매우 잦음","list · deque","list 앞 연산 O(n) · deque O(1)","양끝 연산 필요","실제 대기열 길이로 확인"],candidates:[["list","앞쪽 이동 O(n)","out"],["deque","양끝 연산 O(1)","choice"],["heapq","우선순위에는 맞지만 양끝 순서가 아님","out"]],choice:"deque",frequent:"양끝 삽입·삭제",constraint:"먼저 온 작업 순서",reason:"양끝 연산을 직접 지원하는 deque가 연산 요구 조건에 맞는다."},ranking:{steps:["ID 갱신과 상위 k 조회가 모두 잦음","해시테이블 · AVL 트리 · 병용","ID 조회 기대 O(1) · 순서 갱신 O(log n)","ID와 점수 순서가 모두 필요","실제 n·갱신 빈도로 확인"],candidates:[["해시테이블만","ID 갱신은 빠르나 상위 k 조회가 비쌈","out"],["AVL 트리만","점수 순서는 빠르나 ID 탐색이 비쌈","out"],["해시테이블 + AVL 트리","두 인덱스를 함께 유지","choice"]],choice:"두 구조 병용",frequent:"점수 갱신·상위 k 조회",constraint:"ID 조회와 점수 순서",reason:"한 구조가 두 연산을 모두 만족하지 않아 해시테이블과 AVL 트리를 함께 둔다."}},labels=["연산 목록","후보","복잡도","제약","실측"],select=document.getElementById("problem"),flow=document.getElementById("flow"),candidates=document.getElementById("candidates"),readouts=document.getElementById("readouts"),note=document.getElementById("note");function rd(l,v){return '<div class="visual-readout"><span class="visual-readout-label">'+l+'</span><strong class="visual-readout-value">'+v+'</strong></div>'}function render(){var d=data[select.value];flow.innerHTML=labels.map(function(label,i){return '<article class="decision-step is-active"><span class="decision-number">'+(i+1)+'</span><strong>'+label+'</strong><span>'+d.steps[i]+'</span></article>'}).join("");candidates.innerHTML=d.candidates.map(function(c){return '<article class="candidate is-'+c[2]+'"><strong>'+c[0]+'</strong><span>'+c[1]+'</span></article>'}).join("");readouts.innerHTML=rd("가장 잦은 연산",d.frequent)+rd("빠뜨리면 안 될 제약",d.constraint)+rd("최종 선택",d.choice)+rd("다음 확인", "실제 규모에서 측정");note.textContent=d.reason}select.addEventListener("change",render);document.getElementById("reset").addEventListener("click",function(){select.value="membership";render()});render()}());
+</script>
+<script>
+(function(){"use strict";
+  var step=document.getElementById("rank-step"),hashIndex=document.getElementById("hash-index"),avlIndex=document.getElementById("avl-index"),readouts=document.getElementById("rank-readouts"),note=document.getElementById("rank-note");
+  var stages=[
+    {action:"처음 상태",hash:80,pairs:[[80,12],[88,42],[95,37]],note:"해시테이블은 ID로 점수를 찾고, AVL 인덱스는 (점수, ID) 쌍을 점수순으로 둔다."},
+    {action:"ID 12 조회",hash:80,pairs:[[80,12],[88,42],[95,37]],note:"해시테이블에서 옛 점수 80을 알아야 AVL에서 (80, 12)를 정확히 지울 수 있다."},
+    {action:"옛 쌍 삭제",hash:80,pairs:[[88,42],[95,37]],note:"AVL에서 (80, 12)를 지웠지만 해시테이블에는 아직 옛 점수 80이 남아 있다. 갱신이 끝나지 않은 상태다."},
+    {action:"새 쌍 삽입",hash:80,pairs:[[88,42],[95,37],[98,12]],note:"AVL에 (98, 12)를 넣었다. 해시테이블의 ID 12는 여전히 80이므로 갱신을 마쳐야 한다."},
+    {action:"해시 값 갱신",hash:98,pairs:[[88,42],[95,37],[98,12]],note:"두 인덱스의 ID 12 점수가 98로 일치한다. 점수 높은 순서는 ID 12, 37, 42다."}
+  ];
+  function rd(l,v){return '<div class="visual-readout"><span class="visual-readout-label">'+l+'</span><strong class="visual-readout-value">'+v+'</strong></div>'}
+  function render(){var n=Number(step.value),s=stages[n];
+    document.getElementById("rank-step-out").value=String(n);
+    hashIndex.innerHTML=[[12,s.hash],[37,95],[42,88]].map(function(p){return '<div class="rank-index-row '+(p[0]===12&&(n===1||n===4)?'is-changing':'')+'"><span>ID '+p[0]+'</span><span>'+p[1]+'</span></div>'}).join("");
+    avlIndex.innerHTML=s.pairs.map(function(p){return '<div class="rank-index-row '+(p[1]===12&&(n===1||n===3)?'is-changing':'')+'"><span>('+p[0]+', '+p[1]+')</span></div>'}).join("");
+    readouts.innerHTML=rd("지금 단계",s.action)+rd("해시의 ID 12",String(s.hash))+rd("AVL의 ID 12",n===2?"삭제됨":n<2?"(80, 12)":"(98, 12)")+rd("최고 점수",n===4?"ID 12 · 98":"갱신 중");
+    note.textContent=s.note;
+  }
+  step.addEventListener("input",render);document.getElementById("rank-reset").addEventListener("click",function(){step.value="0";render()});render();
+}());
+</script></body></html>
